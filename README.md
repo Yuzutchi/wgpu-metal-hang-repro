@@ -9,8 +9,6 @@ cargo run --release -- 200000000
 
 **Warning:** the second command hangs the GPU for the whole system for a moment, and macOS discards other apps' GPU work too.
 
-## Reading the output
-
 Frame 1 is a draw whose fragment shader loops `<iterations>` times per pixel; frame 2 is a separate submission that only clears to 2.0. For frame 1:
 
 - Between 1 and 2: the draw ran;
@@ -21,4 +19,21 @@ If wgpu reported the abort, a `device lost` or `uncaptured error` line would be 
 
 ## Tested with
 
-wgpu 30.0.2 (pinned in `Cargo.lock`), Apple M5 Pro, macOS 27.2.
+wgpu 30.0.2 (pinned in `Cargo.lock`), Apple M5 Pro, macOS 27.2, 2026-12-08:
+
+```text
+$ cargo run --release -- 200000000
+frame 1 (loop 200000000): 0 (expected 1-2)
+frame 2 (clear only): 2 (expected 2)
+error scope: None
+```
+
+System log for the same run:
+
+```text
+2026-12-08 13:33:25.555 E  TouchBarServer[2905:6797e6] (Metal) Execution of thecommand buffer was aborted due to an error during execution. Discarded (victim of GPU error/recovery)
+ (00000005:kIOGPUCommandBufferCallbackErrorInnocentVictim)
+2026-12-08 13:33:25.555 E  wgpu-metal-hang-repro[45558:67abdd] (Metal) Execution of the command buffer was aborted due to an error during execution. Caused GPU Hang Error (00000003:
+kIOGPUCommandBufferCallbackErrorHang)
+2026-12-08 13:33:25.555 E  wgpu-metal-hang-repro[45558:67abdd] (Metal) Execution of the command buffer was aborted due to an error during execution. Discarded (victim of GPU error/r
+ecovery) (00000005:kIOGPUCommandBufferCallbackErrorInnocentVictim)
