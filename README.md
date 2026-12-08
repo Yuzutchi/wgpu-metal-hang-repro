@@ -2,11 +2,9 @@
 
 When macOS aborts a Metal command buffer (here because a shader hangs the GPU), wgpu reports nothing: no device-lost callback, no uncaptured error, no error scope. The submitted work is silently missing.
 
-## Run
-
 ```sh
-cargo run --release -- 0           # control: frame 1 reads a value in [1, 2)
-cargo run --release -- 200000000   # hangs the GPU briefly
+cargo run --release -- 0           # control
+cargo run --release -- 200000000
 ```
 
 **Warning:** the second command hangs the GPU for the whole system for a moment, and macOS discards other apps' GPU work too.
